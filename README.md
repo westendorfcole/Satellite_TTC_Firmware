@@ -1,4 +1,28 @@
-# COMP_SLIP_TTC
+# Satellite TTC Firmware: My Contribution
+
+> Fork of [UVicSatelliteDesign/COMP_SLIP_TTC](https://github.com/UVicSatelliteDesign/COMP_SLIP_TTC). The club's original README is below.
+
+**What this is:** firmware for the telemetry, tracking and command (TTC) radio on a CubeSat-class payload built by the UVic Satellite Design club in 2025. An STM32H743 microcontroller controls a TI CC1201 sub-GHz transceiver over SPI. The payload was meant to deploy from a student rocket and send images back to a ground station. 
+
+**My role:** member of the 3-person TTC software sub-team. I owned the radio configuration and set up the firmware project.
+
+## What I did
+
+- **Set up the STM32CubeIDE project:** for the STM32H743 board that drives the radio ([my commits](https://github.com/UVicSatelliteDesign/COMP_SLIP_TTC/commits?author=westendorfcole))
+- **Configured the CC1201 radio:** generated the register settings in TI SmartRF Studio and wrote 'CC1201_reg.h' (register addresses) and 'CC1201_simple_link_reg_config.c' (settings table). The configuration runs at **868 MHz, 2-GFSK modulation, 50 kbps and about ±25 kHz deviation**.
+- **Worked on the C SPI driver** in 'CC1201_commands.c': register read and write, command strobes (reset, TX, RX, idle, FIFO flushes), TX/RX FIFO access, and radio state checks (MARCSTATE, RX/TX byte counts).
+
+## Status
+
+The firmware reached SPI testing against a CC1201 evaluation board. The satellite never successfully executed code, because the payload's wiring was not completed. The protocol design (packet framing, CRC-16 and retransmission) was documented but not yet implemented in this code.
+
+**Stack:** C · STM32 HAL · SPI · STM32CubeIDE · TI SmartRF Studio
+
+File names differ from the plan below; the driver is in Core/Src/CC1201_commands.c.
+
+---
+
+## Original club README: COMP_SLIP_TTC
 
 ---
 
