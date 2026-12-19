@@ -2,15 +2,15 @@
 
 > Fork of [UVicSatelliteDesign/COMP_SLIP_TTC](https://github.com/UVicSatelliteDesign/COMP_SLIP_TTC). The club's original README is below.
 
-**What this is:** firmware for the telemetry, tracking and command (TTC) radio on a CubeSat-class payload built by the UVic Satellite Design club in 2025. An STM32H743 microcontroller controls a TI CC1201 sub-GHz transceiver over SPI. The payload was meant to deploy from a student rocket and send images back to a ground station. 
+**What This Is:** firmware for the telemetry, tracking and command (TTC) radio on a CubeSat-class payload built by the UVic Satellite Design club in 2025. An STM32H743 microcontroller controls a TI CC1201 sub-GHz transceiver over SPI. The payload was meant to deploy from a student rocket and send images back to a ground station. 
 
-**My role:** member of the 3-person TTC software sub-team. I owned the radio configuration and set up the firmware project.
+**My Role:** member of the 3-person TTC software sub-team. I owned the radio configuration and set up the firmware project.
 
-## What I did
+## What I Did
 
-- **Set up the STM32CubeIDE project:** for the STM32H743 board that drives the radio ([my commits](https://github.com/UVicSatelliteDesign/COMP_SLIP_TTC/commits?author=westendorfcole))
-- **Configured the CC1201 radio:** generated the register settings in TI SmartRF Studio and wrote 'CC1201_reg.h' (register addresses) and 'CC1201_simple_link_reg_config.c' (settings table). The configuration runs at **868 MHz, 2-GFSK modulation, 50 kbps and about ±25 kHz deviation**.
-- **Worked on the C SPI driver** in 'CC1201_commands.c': register read and write, command strobes (reset, TX, RX, idle, FIFO flushes), TX/RX FIFO access, and radio state checks (MARCSTATE, RX/TX byte counts).
+- **Set Up the STM32CubeIDE Project:** for the STM32H743 board that drives the radio ([my commits](https://github.com/UVicSatelliteDesign/COMP_SLIP_TTC/commits?author=westendorfcole))
+- **Configured the CC1201 Radio:** generated the register settings in TI SmartRF Studio and wrote 'CC1201_reg.h' (register addresses) and 'CC1201_simple_link_reg_config.c' (settings table). The configuration runs at **868 MHz, 2-GFSK modulation, 50 kbps and about ±25 kHz deviation**.
+- **Worked on the C SPI Driver** in 'CC1201_commands.c': register read and write, command strobes (reset, TX, RX, idle, FIFO flushes), TX/RX FIFO access, and radio state checks (MARCSTATE, RX/TX byte counts).
 
 ## Status
 
@@ -23,8 +23,6 @@ File names differ from the plan below; the driver is in Core/Src/CC1201_commands
 ---
 
 ## Original club README: COMP_SLIP_TTC
-
----
 
 ## Goal
 Use STM32 MCU to control the CC1201 transceiver via SPI, with radio settings configured using SmartRF Studio.
